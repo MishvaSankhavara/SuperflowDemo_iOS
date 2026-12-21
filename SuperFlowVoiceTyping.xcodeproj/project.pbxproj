@@ -1,0 +1,554 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 110;
+	objects = {
+
+/* Begin PBXContainerItemProxy section */
+		3E3F705330D94C0500562B44 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3E3F703B30D94C0400562B44 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3E3F704230D94C0400562B44;
+			remoteInfo = SuperFlowVoiceTyping;
+		};
+		3E3F705D30D94C0500562B44 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3E3F703B30D94C0400562B44 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3E3F704230D94C0400562B44;
+			remoteInfo = SuperFlowVoiceTyping;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		3E3F704330D94C0400562B44 /* SuperFlowVoiceTyping.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SuperFlowVoiceTyping.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3E3F705230D94C0500562B44 /* SuperFlowVoiceTypingTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SuperFlowVoiceTypingTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3E3F705C30D94C0500562B44 /* SuperFlowVoiceTypingUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SuperFlowVoiceTypingUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		3E3F704530D94C0400562B44 /* SuperFlowVoiceTyping */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SuperFlowVoiceTyping;
+			sourceTree = "<group>";
+		};
+		3E3F705530D94C0500562B44 /* SuperFlowVoiceTypingTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SuperFlowVoiceTypingTests;
+			sourceTree = "<group>";
+		};
+		3E3F705F30D94C0500562B44 /* SuperFlowVoiceTypingUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SuperFlowVoiceTypingUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3E3F704030D94C0400562B44 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		3E3F704F30D94C0500562B44 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+		3E3F705930D94C0500562B44 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			files = (
+			);
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3E3F703A30D94C0400562B44 = {
+			isa = PBXGroup;
+			children = (
+				3E3F704530D94C0400562B44 /* SuperFlowVoiceTyping */,
+				3E3F705530D94C0500562B44 /* SuperFlowVoiceTypingTests */,
+				3E3F705F30D94C0500562B44 /* SuperFlowVoiceTypingUITests */,
+				3E3F704430D94C0400562B44 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3E3F704430D94C0400562B44 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3E3F704330D94C0400562B44 /* SuperFlowVoiceTyping.app */,
+				3E3F705230D94C0500562B44 /* SuperFlowVoiceTypingTests.xctest */,
+				3E3F705C30D94C0500562B44 /* SuperFlowVoiceTypingUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3E3F704230D94C0400562B44 /* SuperFlowVoiceTyping */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3E3F706430D94C0500562B44 /* Build configuration list for PBXNativeTarget "SuperFlowVoiceTyping" */;
+			buildPhases = (
+				3E3F703F30D94C0400562B44 /* Sources */,
+				3E3F704030D94C0400562B44 /* Frameworks */,
+				3E3F704130D94C0400562B44 /* Resources */,
+			);
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				3E3F704530D94C0400562B44 /* SuperFlowVoiceTyping */,
+			);
+			name = SuperFlowVoiceTyping;
+			productName = SuperFlowVoiceTyping;
+			productReference = 3E3F704330D94C0400562B44 /* SuperFlowVoiceTyping.app */;
+			productType = "com.apple.product-type.application";
+		};
+		3E3F705130D94C0500562B44 /* SuperFlowVoiceTypingTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3E3F706730D94C0500562B44 /* Build configuration list for PBXNativeTarget "SuperFlowVoiceTypingTests" */;
+			buildPhases = (
+				3E3F704E30D94C0500562B44 /* Sources */,
+				3E3F704F30D94C0500562B44 /* Frameworks */,
+				3E3F705030D94C0500562B44 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3E3F705430D94C0500562B44 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				3E3F705530D94C0500562B44 /* SuperFlowVoiceTypingTests */,
+			);
+			name = SuperFlowVoiceTypingTests;
+			productName = SuperFlowVoiceTypingTests;
+			productReference = 3E3F705230D94C0500562B44 /* SuperFlowVoiceTypingTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		3E3F705B30D94C0500562B44 /* SuperFlowVoiceTypingUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3E3F706A30D94C0500562B44 /* Build configuration list for PBXNativeTarget "SuperFlowVoiceTypingUITests" */;
+			buildPhases = (
+				3E3F705830D94C0500562B44 /* Sources */,
+				3E3F705930D94C0500562B44 /* Frameworks */,
+				3E3F705A30D94C0500562B44 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3E3F705E30D94C0500562B44 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				3E3F705F30D94C0500562B44 /* SuperFlowVoiceTypingUITests */,
+			);
+			name = SuperFlowVoiceTypingUITests;
+			productName = SuperFlowVoiceTypingUITests;
+			productReference = 3E3F705C30D94C0500562B44 /* SuperFlowVoiceTypingUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3E3F703B30D94C0400562B44 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2710;
+				LastUpgradeCheck = 2710;
+				TargetAttributes = {
+					3E3F704230D94C0400562B44 = {
+						CreatedOnToolsVersion = 27.1;
+					};
+					3E3F705130D94C0500562B44 = {
+						CreatedOnToolsVersion = 27.1;
+						TestTargetID = 3E3F704230D94C0400562B44;
+					};
+					3E3F705B30D94C0500562B44 = {
+						CreatedOnToolsVersion = 27.1;
+						TestTargetID = 3E3F704230D94C0400562B44;
+					};
+				};
+			};
+			buildConfigurationList = 3E3F703E30D94C0400562B44 /* Build configuration list for PBXProject "SuperFlowVoiceTyping" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 3E3F703A30D94C0400562B44;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3E3F704430D94C0400562B44 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3E3F704230D94C0400562B44 /* SuperFlowVoiceTyping */,
+				3E3F705130D94C0500562B44 /* SuperFlowVoiceTypingTests */,
+				3E3F705B30D94C0500562B44 /* SuperFlowVoiceTypingUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3E3F704130D94C0400562B44 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		3E3F705030D94C0500562B44 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+		3E3F705A30D94C0500562B44 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			files = (
+			);
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3E3F703F30D94C0400562B44 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		3E3F704E30D94C0500562B44 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+		3E3F705830D94C0500562B44 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			files = (
+			);
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		3E3F705430D94C0500562B44 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3E3F704230D94C0400562B44 /* SuperFlowVoiceTyping */;
+			targetProxy = 3E3F705330D94C0500562B44 /* PBXContainerItemProxy */;
+		};
+		3E3F705E30D94C0500562B44 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3E3F704230D94C0400562B44 /* SuperFlowVoiceTyping */;
+			targetProxy = 3E3F705D30D94C0500562B44 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		3E3F706230D94C0500562B44 /* Debug configuration for PBXProject "SuperFlowVoiceTyping" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = UQ2W69ASHF;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		3E3F706330D94C0500562B44 /* Release configuration for PBXProject "SuperFlowVoiceTyping" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = UQ2W69ASHF;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		3E3F706530D94C0500562B44 /* Debug configuration for PBXNativeTarget "SuperFlowVoiceTyping" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = UQ2W69ASHF;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ai.languagelearning.tutor.app.SuperFlowVoiceTyping;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		3E3F706630D94C0500562B44 /* Release configuration for PBXNativeTarget "SuperFlowVoiceTyping" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = UQ2W69ASHF;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ai.languagelearning.tutor.app.SuperFlowVoiceTyping;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		3E3F706830D94C0500562B44 /* Debug configuration for PBXNativeTarget "SuperFlowVoiceTypingTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = UQ2W69ASHF;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ai.languagelearning.tutor.app.SuperFlowVoiceTypingTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SuperFlowVoiceTyping.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SuperFlowVoiceTyping";
+			};
+			name = Debug;
+		};
+		3E3F706930D94C0500562B44 /* Release configuration for PBXNativeTarget "SuperFlowVoiceTypingTests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = UQ2W69ASHF;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ai.languagelearning.tutor.app.SuperFlowVoiceTypingTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SuperFlowVoiceTyping.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SuperFlowVoiceTyping";
+			};
+			name = Release;
+		};
+		3E3F706B30D94C0500562B44 /* Debug configuration for PBXNativeTarget "SuperFlowVoiceTypingUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = UQ2W69ASHF;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ai.languagelearning.tutor.app.SuperFlowVoiceTypingUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SuperFlowVoiceTyping;
+			};
+			name = Debug;
+		};
+		3E3F706C30D94C0500562B44 /* Release configuration for PBXNativeTarget "SuperFlowVoiceTypingUITests" */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = UQ2W69ASHF;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ai.languagelearning.tutor.app.SuperFlowVoiceTypingUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SuperFlowVoiceTyping;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3E3F703E30D94C0400562B44 /* Build configuration list for PBXProject "SuperFlowVoiceTyping" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3E3F706230D94C0500562B44 /* Debug configuration for PBXProject "SuperFlowVoiceTyping" */,
+				3E3F706330D94C0500562B44 /* Release configuration for PBXProject "SuperFlowVoiceTyping" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		3E3F706430D94C0500562B44 /* Build configuration list for PBXNativeTarget "SuperFlowVoiceTyping" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3E3F706530D94C0500562B44 /* Debug configuration for PBXNativeTarget "SuperFlowVoiceTyping" */,
+				3E3F706630D94C0500562B44 /* Release configuration for PBXNativeTarget "SuperFlowVoiceTyping" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		3E3F706730D94C0500562B44 /* Build configuration list for PBXNativeTarget "SuperFlowVoiceTypingTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3E3F706830D94C0500562B44 /* Debug configuration for PBXNativeTarget "SuperFlowVoiceTypingTests" */,
+				3E3F706930D94C0500562B44 /* Release configuration for PBXNativeTarget "SuperFlowVoiceTypingTests" */,
+			);
+			defaultConfigurationName = Release;
+		};
+		3E3F706A30D94C0500562B44 /* Build configuration list for PBXNativeTarget "SuperFlowVoiceTypingUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3E3F706B30D94C0500562B44 /* Debug configuration for PBXNativeTarget "SuperFlowVoiceTypingUITests" */,
+				3E3F706C30D94C0500562B44 /* Release configuration for PBXNativeTarget "SuperFlowVoiceTypingUITests" */,
+			);
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 3E3F703B30D94C0400562B44 /* Project object */;
+	validationLevel = 1;
+}
