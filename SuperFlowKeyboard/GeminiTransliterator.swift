@@ -6,22 +6,17 @@
 //  that the input is English words and spells their pronunciation in the target
 //  script, e.g. "Hey, how are you?" -> "હે, હાઉ આર યુ?".
 //
-//  ┌──────────────────────────────────────────────────────────────────────┐
-//  │  PASTE YOUR GEMINI API KEY BELOW.                                      │
-//  │  Create one (free, no credit card) at: https://aistudio.google.com     │
-//  │  → "Create API key". It looks like AIza...                             │
-//  └──────────────────────────────────────────────────────────────────────┘
-//
-//  The keyboard needs "Allow Full Access" for this network call. If the key is
-//  missing or a call fails, the app falls back to the free Google Input Tools.
+//  The API key lives in the git-ignored Secrets.swift (Secrets.geminiKey), so it
+//  is never committed. The keyboard needs "Allow Full Access" for this network
+//  call. If the key is missing or a call fails, the app falls back to ICU.
 //
 
 import Foundation
 
 enum GeminiTransliterator {
 
-    /// <<< PASTE YOUR GEMINI API KEY HERE >>>
-    static let apiKey = "YOUR_GEMINI_API_KEY"
+    /// Read from the git-ignored Secrets.swift so the key is never committed.
+    static var apiKey: String { Secrets.geminiKey }
 
     /// Change this if the model name ever errors (see https://ai.google.dev/models).
     static let model = "gemini-2.5-flash"
@@ -36,12 +31,11 @@ enum GeminiTransliterator {
     }
 
     static func transliterate(_ text: String, from sourceCode: String, to scriptCode: String) async throws -> String {
-        let sourceName = LanguageCatalog.language(for: sourceCode).displayName
         let scriptName = LanguageCatalog.language(for: scriptCode).displayName
 
         let prompt = """
-        Transliterate the following \(sourceName) text into \(scriptName) script, phonetically by sound \
-        (spell how the words are pronounced, using \(scriptName) letters). \
+        Transliterate the following text (it may be in any language) into \(scriptName) script, \
+        phonetically by sound (spell how the words are pronounced, using \(scriptName) letters). \
         Do NOT translate the meaning. Keep the original punctuation and spacing. \
         Output ONLY the transliterated text, with no quotes, labels, or extra words.
 

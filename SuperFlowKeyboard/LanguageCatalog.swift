@@ -33,6 +33,12 @@ enum LanguageCatalog {
         .init(id: "de", speechLocale: "de-DE", displayName: "German",    nativeName: "Deutsch"),
         .init(id: "ar", speechLocale: "ar-SA", displayName: "Arabic",    nativeName: "العربية"),
         .init(id: "zh", speechLocale: "zh-CN", displayName: "Chinese",   nativeName: "中文"),
+        .init(id: "ru", speechLocale: "ru-RU", displayName: "Russian",   nativeName: "Русский"),
+        .init(id: "el", speechLocale: "el-GR", displayName: "Greek",     nativeName: "Ελληνικά"),
+        .init(id: "ja", speechLocale: "ja-JP", displayName: "Japanese",  nativeName: "日本語"),
+        .init(id: "ko", speechLocale: "ko-KR", displayName: "Korean",    nativeName: "한국어"),
+        .init(id: "he", speechLocale: "he-IL", displayName: "Hebrew",    nativeName: "עברית"),
+        .init(id: "th", speechLocale: "th-TH", displayName: "Thai",      nativeName: "ไทย"),
     ]
 
     static func language(for id: String) -> SFLanguage {
