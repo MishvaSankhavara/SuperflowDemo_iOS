@@ -2,8 +2,8 @@
 //  KeyboardModel.swift
 //  SuperFlowKeyboard
 //
-//  Shared state between the controller (which does the conversions) and the
-//  SwiftUI view (pickers + status).
+//  Shared state between the controller (text, voice, conversions) and the
+//  SwiftUI views (QWERTY keys, listening screen, error screen).
 //
 
 import Foundation
@@ -18,19 +18,33 @@ final class KeyboardModel: ObservableObject {
         case gemini         // Google Gemini (cloud, needs an API key)
 
         var title: String { self == .apple ? "Apple" : "Gemini" }
-        var icon: String { self == .apple ? "cpu" : "sparkles" }
+        var icon: String { self == .apple ? "apple.logo" : "sparkles" }
     }
+
+    /// What the keyboard area is showing.
+    enum Mode: Equatable {
+        case keyboard            // QWERTY + mic
+        case connecting          // opening the SuperFlow app to switch the mic on
+        case listening           // recording (waveform + stop)
+        case processing          // transcribing / converting
+        case error(String)       // "Something went wrong" + Record Again
+    }
+
+    enum Layer { case letters, numbers, symbols, emoji }
+    enum Shift { case off, on, locked }
 
     @Published var inputLang: SFLanguage
     @Published var outputLang: SFLanguage
     @Published var engine: Engine
-    @Published var status: String = "Dictate with 🎤, then switch here — it auto-converts."
-    @Published var busy = false
+    @Published var mode: Mode = .keyboard
+    @Published var level: Double = 0          // mic loudness 0…1 for the waveform
+    @Published var caption: String?           // brief "ગુજરાતી · Apple" after inserting
+    @Published var layer: Layer = .letters
+    @Published var shift: Shift = .off
 
     private static let kEngine = "superflow.engine"
 
     init() {
-        // Keyboard defaults to speaking English; output to Gujarati.
         let inID = UserDefaults.standard.string(forKey: AppConfig.kInputLang) ?? "en"
         inputLang = LanguageCatalog.language(for: inID)
         outputLang = LanguageCatalog.language(for: AppConfig.outputLanguageID)

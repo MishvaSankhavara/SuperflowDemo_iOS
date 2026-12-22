@@ -15,6 +15,12 @@ struct DictationRequest: Identifiable {
 @main
 struct SuperFlowVoiceTypingApp: App {
     @State private var dictation: DictationRequest?
+    @State private var showVoiceSession = false
+
+    init() {
+        // Start listening for the keyboard's mic commands as soon as we launch.
+        _ = VoiceSessionService.shared
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -27,13 +33,29 @@ struct SuperFlowVoiceTypingApp: App {
                               fromKeyboard: req.fromKeyboard,
                               onClose: { dictation = nil })
             }
+            .overlay {
+                if showVoiceSession {
+                    VoiceSessionView(service: VoiceSessionService.shared,
+                                     onClose: { showVoiceSession = false })
+                }
+            }
             .onOpenURL { url in handle(url) }
         }
     }
 
-    /// Handles superflow://dictate?in=hi&out=gu  (from the keyboard hand-off).
+    /// superflow://session?start=1  — the keyboard's mic button (turns the mic on).
+    /// superflow://dictate?in=hi&out=gu — the older in-app dictation hand-off.
     private func handle(_ url: URL) {
-        guard url.scheme == "superflow", url.host == "dictate" else { return }
+        guard url.scheme == "superflow" else { return }
+        if url.host == "session" {
+            let start = URLComponents(url: url, resolvingAgainstBaseURL: false)?
+                .queryItems?.first(where: { $0.name == "start" })?.value == "1"
+            dictation = nil
+            showVoiceSession = true
+            Task { await VoiceSessionService.shared.activate(startListening: start) }
+            return
+        }
+        guard url.host == "dictate" else { return }
         let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems ?? []
         let inID  = items.first(where: { $0.name == "in" })?.value  ?? AppConfig.inputLanguageID
         let outID = items.first(where: { $0.name == "out" })?.value ?? AppConfig.outputLanguageID

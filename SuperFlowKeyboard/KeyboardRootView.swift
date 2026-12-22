@@ -2,150 +2,83 @@
 //  KeyboardRootView.swift
 //  SuperFlowKeyboard
 //
-//  Auto-converting transliteration keyboard UI. Pick the speaking language and
-//  the output script; dictate with iOS's 🎤 (or type) and switch here — the text
-//  is transliterated automatically. While converting, a spinner shows with a
-//  cancel button.
+//  QWERTY transliteration keyboard: type roman letters and each word converts
+//  into the chosen script (local ICU) when you press space. The top bar shows
+//  the output-language dropdown, centred.
 //
 
 import SwiftUI
 
 struct KeyboardRootView: View {
     @ObservedObject var model: KeyboardModel
-    let insertText: (String) -> Void
-    let deleteBackward: () -> Void
-    let cancelConvert: () -> Void
-    let advanceToNextKeyboard: (() -> Void)?
-
-    // Output: non-Latin scripts we can transliterate into (sound → that script).
-    private static let outputIDs: Set<String> = [
-        "gu", "hi", "mr", "bn", "ta", "te", "kn", "ml", "pa",   // Indian
-        "ar", "ru", "el", "ja", "ko", "he", "th",               // Arabic, Russian, Greek, Japanese, Korean, Hebrew, Thai
-    ]
-    private var outputChoices: [SFLanguage] { LanguageCatalog.all.filter { Self.outputIDs.contains($0.id) } }
+    let actions: KeyboardActions
 
     var body: some View {
-        VStack(spacing: 10) {
-            languageBar
-            centerArea
-            editRow
-        }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 10)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color(.systemGray6))
-    }
-
-    private var languageBar: some View {
-        ZStack {
-            // Output language picker, centered.
-            picker(title: model.outputLang.nativeName, choices: outputChoices, selected: model.outputLang) {
-                model.setOutput($0)
-            }
-            // Engine buttons flank the picker: Apple on the left, Gemini on the right.
-            HStack {
-                engineButton(.apple)
-                Spacer()
-                engineButton(.gemini)
-            }
-        }
-    }
-
-    private func picker(title: String, choices: [SFLanguage], selected: SFLanguage,
-                        onPick: @escaping (SFLanguage) -> Void) -> some View {
-        Menu {
-            ForEach(choices) { lang in
-                Button {
-                    onPick(lang)
-                } label: {
-                    if lang == selected { Label("\(lang.displayName) · \(lang.nativeName)", systemImage: "checkmark") }
-                    else { Text("\(lang.displayName) · \(lang.nativeName)") }
+        Group {
+            switch model.mode {
+            case .keyboard:
+                VStack(spacing: 0) {
+                    topBar
+                    KeyboardKeysView(model: model, actions: actions)
                 }
-            }
-        } label: {
-            HStack(spacing: 4) {
-                Text(title).font(.subheadline.weight(.semibold)).lineLimit(1)
-                Image(systemName: "chevron.up.chevron.down").font(.caption2)
-            }
-            .padding(.horizontal, 10).padding(.vertical, 6)
-            .background(Color(.systemBackground), in: .rect(cornerRadius: 8))
-        }
-    }
-
-    // Center: a big spinner (centered) while converting, with a cancel button
-    // pinned to the top-right; otherwise a hint/status line.
-    private var centerArea: some View {
-        ZStack {
-            if model.busy {
-                ProgressView()
-                    .controlSize(.large)
-                    .scaleEffect(1.6)
-                    .tint(.accentColor)
-            } else {
-                Text(model.status)
-                    .font(.footnote).foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-                    .lineLimit(2)
-                    .padding(.horizontal)
+            case .error(let message):
+                VoiceErrorView(message: message, actions: actions)
+            case .connecting, .listening, .processing:
+                VoiceListeningView(model: model, actions: actions)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .overlay(alignment: .topTrailing) {
-            if model.busy {
-                Button(action: cancelConvert) {
-                    Image(systemName: "xmark")
-                        .font(.subheadline.weight(.bold))
-                        .frame(width: 34, height: 34)
-                        .background(Color(.systemBackground), in: .circle)
-                        .foregroundStyle(.secondary)
+        .background(KBStyle.background)
+    }
+
+    // Output-language dropdown, centred. (Conversion is local ICU, on space.)
+    private var topBar: some View {
+        HStack {
+            Spacer()
+            Menu {
+                ForEach(Self.outputChoices) { lang in
+                    Button {
+                        model.setOutput(lang)
+                    } label: {
+                        if lang == model.outputLang {
+                            Label("\(lang.displayName) · \(lang.nativeName)", systemImage: "checkmark")
+                        } else {
+                            Text("\(lang.displayName) · \(lang.nativeName)")
+                        }
+                    }
                 }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Stop converting")
+            } label: {
+                HStack(spacing: 6) {
+                    Text(model.outputLang.nativeName).font(.system(size: 17, weight: .semibold))
+                    Image(systemName: "chevron.down").font(.system(size: 12, weight: .semibold))
+                }
+                .foregroundStyle(KBStyle.brand)
+                .padding(.horizontal, 16).padding(.vertical, 7)
+                .background(KBStyle.key, in: .capsule)
+                .shadow(color: KBStyle.shadow, radius: 0, x: 0, y: 1)
             }
+            .accessibilityLabel("Output language, \(model.outputLang.displayName)")
+            Spacer()
         }
+        .overlay(alignment: .trailing) {
+            // Custom mic, top-right. Tapping it starts dictation (via the app);
+            // the spoken text comes back and auto-converts into the chosen script.
+            Button(action: actions.mic) {
+                Image(systemName: "mic.fill")
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundStyle(KBStyle.brand)
+                    .frame(width: 40, height: 40)
+                    .background(KBStyle.key, in: .circle)
+                    .shadow(color: KBStyle.shadow, radius: 0, x: 0, y: 1)
+            }
+            .accessibilityLabel("Dictate")
+        }
+        .padding(.horizontal, 8)
+        .frame(height: 48)
     }
 
-    // One engine pill (Apple on-device vs Gemini); the selected one is filled.
-    private func engineButton(_ e: KeyboardModel.Engine) -> some View {
-        let selected = model.engine == e
-        return Button { model.setEngine(e) } label: {
-            HStack(spacing: 5) {
-                Image(systemName: e.icon)
-                Text(e.title)
-            }
-            .font(.subheadline.weight(.semibold))
-            .padding(.horizontal, 12).padding(.vertical, 7)
-            .background(selected ? Color.accentColor : Color(.systemBackground), in: .capsule)
-            .foregroundStyle(selected ? Color.white : Color.secondary)
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("\(e.title) engine\(selected ? ", selected" : "")")
-    }
-
-    private var editRow: some View {
-        HStack(spacing: 12) {
-            if let advance = advanceToNextKeyboard {
-                Button(action: advance) {
-                    Image(systemName: "globe").font(.title3)
-                        .frame(width: 48, height: 44)
-                        .background(Color(.systemBackground), in: .rect(cornerRadius: 10))
-                }.buttonStyle(.plain).accessibilityLabel("Next keyboard")
-            }
-            Button { deleteBackward() } label: {
-                Image(systemName: "delete.left").font(.title3)
-                    .frame(maxWidth: .infinity).frame(height: 44)
-                    .background(Color(.systemBackground), in: .rect(cornerRadius: 10))
-            }.buttonStyle(.plain)
-            Button { insertText(" ") } label: {
-                Text("space").font(.subheadline)
-                    .frame(maxWidth: .infinity).frame(height: 44)
-                    .background(Color(.systemBackground), in: .rect(cornerRadius: 10))
-            }.buttonStyle(.plain)
-            Button { insertText("\n") } label: {
-                Image(systemName: "return").font(.title3)
-                    .frame(maxWidth: .infinity).frame(height: 44)
-                    .background(Color(.systemBackground), in: .rect(cornerRadius: 10))
-            }.buttonStyle(.plain)
-        }
-    }
+    // Scripts the keyboard can transliterate into (ICU).
+    private static let outputIDs = ["gu", "hi", "mr", "bn", "ta", "te", "kn", "ml", "pa",
+                                    "ar", "ru", "el", "ja", "ko", "he", "th"]
+    private static var outputChoices: [SFLanguage] { outputIDs.map { LanguageCatalog.language(for: $0) } }
 }

@@ -29,6 +29,8 @@ final class SpeechDictator: ObservableObject {
 
     func start(localeID: String) {
         guard !isRecording else { return }
+        // Only one mic owner at a time: hand the mic over from the keyboard session.
+        if VoiceSessionService.shared.isActive { VoiceSessionService.shared.endSession() }
         errorMessage = nil
         transcript = ""
 
